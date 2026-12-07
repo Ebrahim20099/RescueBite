@@ -1,0 +1,171 @@
+.hero-container {
+  background-color: #f8fafc;
+  width: 100%;
+  box-sizing: border-box;
+  /* بيخلي الهيرو يبدأ تحت الهيدر الثابت بمسافة سليمة ومرتبة */
+}
+
+.slider-wrapper {
+  position: relative;
+  max-width: 75rem;
+  margin: 0 auto;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  background-color: #0f172a;
+}
+
+.slider {
+  display: flex;
+  overflow-x: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  height: 460px;
+  direction: ltr; /* مهم جداً عشان الـ JavaScript وحركة الشرائح تشتغل صح وما تقصش الصور */
+}
+
+.slide-item {
+  position: relative;
+  flex: 1 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+}
+
+.slide-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* طبقة تغميق متدرجة عشان الكلام يظهر بوضوح */
+.slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15, 23, 42, 0.85) 0%,
+    rgba(15, 23, 42, 0.45) 55%,
+    rgba(15, 23, 42, 0.2) 100%
+  );
+  z-index: 1;
+}
+
+/* تنسيق النصوص فوق الصورة (بالعربي) */
+.slide-content {
+  position: absolute;
+  bottom: 4.5rem;
+  right: 3rem;
+  max-width: 40rem;
+  color: #ffffff;
+  z-index: 2;
+  direction: rtl; /* اتجاه الكتابة عربي */
+  text-align: right;
+}
+
+.slide-tag {
+  display: inline-block;
+  background-color: rgba(45, 106, 79, 0.9);
+  color: #d8f3dc;
+  padding: 0.35rem 0.9rem;
+  border-radius: 2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+  backdrop-filter: blur(4px);
+}
+
+.slide-content h2 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+  color: #ffffff;
+}
+
+.slide-content p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  margin-bottom: 1.5rem;
+}
+
+.slide-cta {
+  display: inline-block;
+  background-color: #1b4332;
+  color: #ffffff;
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.slide-cta:hover {
+  background-color: #2d6a4f;
+  transform: translateY(-2px);
+}
+
+/* زراير التنقل السفلية */
+.slider-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  padding: 0.45rem 0.85rem;
+  border-radius: 2rem;
+}
+
+.nav-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.nav-dot:hover {
+  background-color: #ffffff;
+}
+
+.nav-dot.active {
+  width: 1.5rem;
+  border-radius: 1rem;
+  background-color: #52b788;
+}
+
+/* تظبيط الموبايل */
+@media (max-width: 768px) {
+  .hero-container {
+    padding: 1rem;
+  }
+
+  .slider {
+    height: 380px;
+  }
+
+  .slide-content {
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 3.75rem;
+  }
+
+  .slide-content h2 {
+    font-size: 1.5rem;
+  }
+
+  .slide-content p {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+}
